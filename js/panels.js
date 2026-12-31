@@ -43,16 +43,9 @@ function yearChart(id,body,year){
 function panels(){
   const L=PL[lang],S=sun(t),year=new Date(t).getUTCFullYear(),t0=Math.floor((t+lon/15*36e5)/864e5)*864e5-lon/15*36e5;
   ['tides','sirius','venus'].forEach(k=>{$('h-'+k).textContent=L[k];$('tab-'+k)&&($('tab-'+k).textContent=L[k])});
-  $('tides-p').textContent=L.tp;$('sirius-p').textContent=L.sp;$('venus-p').textContent=L.vp;
+  $('sirius-p').textContent=L.sp;$('venus-p').textContent=L.vp;
   const tag=(col,txt)=>' <b style="color:'+col+'">■ '+txt+'</b>';
   document.querySelectorAll('.chart-note').forEach(e=>e.innerHTML=L.chart+tag('#3ec98a',L.rise)+tag('#ffc857',L.transit)+tag('#ff7b6b',L.set));
-  const T=tide(t),a=T.elong*Math.PI/180,h=$('tdc').getContext('2d');
-  h.clearRect(0,0,600,300);
-  const disc=(x,y,r,c)=>{h.beginPath();h.arc(x,y,r,0,7);h.fillStyle=c;h.fill()};
-  const sx=1+.46*Math.cos(2*a),sy=.46*Math.sin(2*a),tilt=Math.atan2(sy,sx)/2,amp=Math.hypot(sx,sy)*28;
-  h.beginPath();h.ellipse(300,150,60+amp,60-amp/3,-tilt,0,7);h.fillStyle='#4aa3df99';h.fill();
-  disc(300,150,38,'#6f9e62');disc(40,150,30,'#ffc857');disc(300+125*Math.cos(Math.PI+a),150-125*Math.sin(Math.PI+a),15,'#cfd6e0');
-  $('tides-i').textContent=(T.strength>.9?L.spring:T.strength<.5?L.neap:L.mid)+'. '+L.force+': '+Math.round(T.strength*100)+' %';
   const hm2=(body,k)=>{const x=passage(body,t0,lat,lon,k);return x===null?'–':new Date(x).toISOString().slice(11,16)+' UTC'};
   const times=b=>L.rise+' '+hm2(b,-1)+' · '+L.transit+' '+hm2(b,0)+' · '+L.set+' '+hm2(b,1);
   const hel=cache['h'+year+lat+lon]||(cache['h'+year+lat+lon]=heliacal(year,lat,lon,sunAlt));
