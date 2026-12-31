@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later | Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com> -->
+<html lang="es" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SolarisTerminator</title>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header><h1 data-i="title"></h1><select id="lang" aria-label="Idioma / Langue / Language"><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select><button id="theme" data-i="theme"></button></header>
+<main>
+<div class="row"><button id="view"></button><button id="now" data-i="now"></button><button id="play"></button>
+<select id="spd"><option value="3600">1 h/s</option><option value="86400">1 d/s</option><option value="864000">10 d/s</option></select><strong id="clock"></strong></div>
+<canvas id="map"></canvas>
+<label><span data-i="hour"></span><input type="range" id="hr" min="0" max="1439"></label>
+<label><span data-i="day"></span><input type="range" id="dy" min="0" max="365"></label>
+<div class="row"><input type="date" id="date" min="1950-01-01" max="2050-12-31"><button data-ev="0" data-i="mar"></button><button data-ev="90" data-i="jun"></button><button data-ev="180" data-i="sep"></button><button data-ev="270" data-i="dec"></button></div>
+<div class="cols"><section><h2 data-i="place"></h2><p data-i="hint"></p><dl id="info"></dl></section>
+<section><h2 data-i="chart"></h2><canvas id="ch" width="600" height="320"></canvas></section>
+<section><h2 data-i="h1"></h2><p data-i="p1"></p><h2 data-i="h2"></h2><p data-i="p2"></p></section>
+<section><h2 data-i="h3"></h2><p data-i="p3"></p><h2 data-i="h4"></h2><ul>
+<li><a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA, General Solar Position Calculations</a></li>
+<li>Reda &amp; Andreas (2004), Solar Energy 76(5):577–589. <a href="https://doi.org/10.1016/j.solener.2003.12.003">doi:10.1016/j.solener.2003.12.003</a></li>
+<li>J. Meeus, Astronomical Algorithms, 1998</li><li><a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain)</li></ul></section></div></main>
+<footer><p>«Tecnósfera al servicio de la Biósfera.» «La Paz Es El Camino.»</p><p><a href="https://dev.to/magopredator"><b style="color:#2ecc71">MagoPredator</b> <b style="color:#ff5a5a">SPAIN</b></a> | Pedro Sordo Martínez | <a href="https://github.com/amurlaniakea/SolarisTerminator">GitHub</a> | AGPL-3.0-or-later</p></footer>
+<script src="js/land.js"></script>
+<script src="js/astronomy.js"></script>
+<script src="js/app.js"></script>
+</body></html>
