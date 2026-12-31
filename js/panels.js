@@ -46,7 +46,7 @@ function panels(){
   $('sirius-p').textContent=L.sp;$('venus-p').textContent=L.vp;
   const tag=(col,txt)=>' <b style="color:'+col+'">■ '+txt+'</b>';
   document.querySelectorAll('.chart-note').forEach(e=>e.innerHTML=L.chart+tag('#3ec98a',L.rise)+tag('#ffc857',L.transit)+tag('#ff7b6b',L.set));
-  const hm2=(body,k)=>{const x=passage(body,t0,lat,lon,k);return x===null?'–':new Date(x).toISOString().slice(11,16)+' UTC'};
+  const hm2=(body,k)=>{const x=passage(body,t0,lat,lon,k);return x===null?'–':(z=>z?localTime(x,z.zone,lang):new Date(x).toISOString().slice(11,16)+' UTC')(zoneFor(CITIES,lat,lon))};
   const times=b=>L.rise+' '+hm2(b,-1)+' · '+L.transit+' '+hm2(b,0)+' · '+L.set+' '+hm2(b,1);
   const hel=cache['h'+year+lat+lon]||(cache['h'+year+lat+lon]=heliacal(year,lat,lon,sunAlt));
   const day=x=>x?new Date(x).toLocaleDateString(lang,{day:'numeric',month:'long',timeZone:'UTC'}):L.never;

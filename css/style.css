@@ -16,3 +16,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:va
 section[hidden]{display:none}
 .cols>.wide{grid-column:1/-1;max-width:760px}
 #td-steps li{margin-bottom:8px;max-width:70ch}
+.clock{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center;margin-bottom:14px}
+#dial{width:170px}
+#me-time{font:600 3.4rem/1.1 Georgia,serif;color:var(--sun);font-variant-numeric:tabular-nums}
+#cal-big{font:600 2.6rem Georgia,serif;color:var(--sun);margin-bottom:10px}
