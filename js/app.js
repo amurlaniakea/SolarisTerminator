@@ -23,7 +23,7 @@ function draw(){const S=sun(t),W=globe?520:720,H=globe?520:360;if(cv.width!=W||c
 const im=c.createImageData(W,H),sd=Math.sin(S.dec*R),cd=Math.cos(S.dec*R);
 for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=inv(x+.5,y+.5);if(!p)continue;const [f,l]=p;
 const e=Math.asin(Math.sin(f*R)*sd+Math.cos(f*R)*cd*Math.cos((l-S.lon)*R))/R;
-const k=e>-.833?1:e>-6?.7:e>-12?.52:e>-18?.38:.26,i=(Math.min(359,(90-f)*2|0)*720+Math.min(719,(l+180)*2|0))*4,o=(y*W+x)*4,glow=e<=-.833&&e>-6?45:0;
+const k=$('soft')&&$('soft').checked?Math.max(.26,Math.min(1,1+(e+.833)/23)):e>-.833?1:e>-6?.7:e>-12?.52:e>-18?.38:.26,i=(Math.min(359,(90-f)*2|0)*720+Math.min(719,(l+180)*2|0))*4,o=(y*W+x)*4,glow=e<=-.833&&e>-6?45:0;
 im.data[o]=TX[i]*k+glow;im.data[o+1]=TX[i+1]*k+glow*.4;im.data[o+2]=TX[i+2]*k+(1-k)*18;im.data[o+3]=255}
 c.putImageData(im,0,0);
 for(const[f,l,col,rad]of[[S.dec,S.lon,'#ffc857',10],[lat,lon,'#fff',5]]){const p=fwd(f,l);if(!p)continue;c.beginPath();c.arc(p[0],p[1],rad,0,7);c.fillStyle=col;c.fill();c.strokeStyle='#000';c.stroke()}

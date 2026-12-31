@@ -15,6 +15,8 @@ Usa fórmulas solares de baja precisión (1950-2050), no el algoritmo SPA; SPA s
 
 Autor: Pedro Sordo Martínez ([amurlaniakea](https://github.com/amurlaniakea)) · AGPL-3.0-or-later
 
+Incluye órbita y estaciones, comparación de ciudades, camino del Sol, recorridos y modo aula.
+
 ## Français
 
 Simulateur pédagogique du cycle jour-nuit et du terminateur : carte 2D et globe, saisons, crépuscules, fuseaux et durée du jour. Sans dépendances.
@@ -25,6 +27,8 @@ Formules solaires de basse précision (1950-2050), pas l’algorithme SPA, cité
 
 Auteur: Pedro Sordo Martínez ([amurlaniakea](https://github.com/amurlaniakea)) · AGPL-3.0-or-later
 
+Avec orbite et saisons, comparaison de villes, course du Soleil, parcours et mode classe.
+
 ## English
 
 Educational simulator of the day-night cycle and the terminator: 2D map and globe, seasons, twilight, time zones and day length. No dependencies.
@@ -34,6 +38,8 @@ Run: `python3 -m http.server 8000` · Tests: `node --test tests/*.test.js`
 Uses low-precision solar formulas (1950-2050), not the SPA algorithm, which is cited as the high-precision reference. The zone shown is nominal, not legal.
 
 Author: Pedro Sordo Martínez ([amurlaniakea](https://github.com/amurlaniakea)) · AGPL-3.0-or-later
+
+Includes orbit and seasons, city comparison, sun path, guided tours and classroom mode.
 
 ## References / Referencias / Références
 
