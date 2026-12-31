@@ -19,6 +19,8 @@ Autor: Pedro Sordo Martínez ([amurlaniakea](https://github.com/amurlaniakea)) �
 
 Incluye órbita y estaciones, comparación de ciudades, camino del Sol, recorridos y modo aula.
 
+Muestra la hora oficial de cada ciudad (zonas IANA del navegador) y organiza el contenido en pestañas.
+
 ## Français
 
 Simulateur pédagogique du cycle jour-nuit et du terminateur : carte 2D et globe, saisons, crépuscules, fuseaux et durée du jour. Sans dépendances.
@@ -31,6 +33,8 @@ Auteur: Pedro Sordo Martínez ([amurlaniakea](https://github.com/amurlaniakea)) 
 
 Avec orbite et saisons, comparaison de villes, course du Soleil, parcours et mode classe.
 
+Affiche l’heure légale de chaque ville (fuseaux IANA du navigateur) et organise le contenu en onglets.
+
 ## English
 
 Educational simulator of the day-night cycle and the terminator: 2D map and globe, seasons, twilight, time zones and day length. No dependencies.
@@ -42,6 +46,8 @@ Uses low-precision solar formulas (1950-2050), not the SPA algorithm, which is c
 Author: Pedro Sordo Martínez ([amurlaniakea](https://github.com/amurlaniakea)) · AGPL-3.0-or-later
 
 Includes orbit and seasons, city comparison, sun path, guided tours and classroom mode.
+
+Shows each city’s legal time (browser IANA time zones) and organizes content into tabs.
 
 ## References / Referencias / Références
 
