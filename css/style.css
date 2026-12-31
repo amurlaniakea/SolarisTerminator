@@ -20,3 +20,11 @@ section[hidden]{display:none}
 #dial{width:170px}
 #me-time{font:600 3.4rem/1.1 Georgia,serif;color:var(--sun);font-variant-numeric:tabular-nums}
 #cal-big{font:600 2.6rem Georgia,serif;color:var(--sun);margin-bottom:10px}
+.scroll{overflow-x:auto}
+#tzolkin{display:grid;grid-template-columns:max-content repeat(13,minmax(30px,1fr));gap:2px;font-size:.8rem}
+#tzolkin span{padding:0 6px;white-space:nowrap}
+#tzolkin button{padding:2px 0;border-radius:3px}
+#tzolkin .portal{background:#1f8f5f;color:#fff}
+#tzolkin .today{outline:3px solid #ff2d55;font-weight:700}
+#tzolkin .picked{background:var(--sun);color:var(--bg)}
+#cal-big{font-size:1.6rem}
