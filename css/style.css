@@ -14,3 +14,4 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:va
 .tabs{border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:20px}
 .tabs button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--bg);font-weight:600}
 section[hidden]{display:none}
+.cols>.wide{grid-column:1/-1;max-width:760px}

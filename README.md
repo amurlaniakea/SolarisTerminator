@@ -53,6 +53,8 @@ Shows each city’s legal time (browser IANA time zones) and organizes content i
 
 - NOAA GML, [General Solar Position Calculations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)
 - Reda, I. & Andreas, A. (2004). Solar Energy 76(5):577–589. https://doi.org/10.1016/j.solener.2003.12.003
+- [JPL, Approximate Positions of the Planets](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
+- [NOAA, Tides and Water Levels](https://oceanservice.noaa.gov/education/tutorial-tides/)
 - Meeus, J. (1998). Astronomical Algorithms, 2nd ed.
 - [Natural Earth](https://www.naturalearthdata.com/) (public domain)
 

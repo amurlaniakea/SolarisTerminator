@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later | Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com> */
 /* Pestañas y filas de hora oficial */
-const TABS=['map','seasons','compare','class'];
+const TABS=['map','seasons','compare','class','tides','sirius','venus'];
 const TL={es:{map:'Mapa',seasons:'Estaciones',compare:'Comparar',class:'Aula',legal:'Hora oficial',rise:'Salida y puesta (local)',none:'Elige una ciudad en el selector'},
 fr:{map:'Carte',seasons:'Saisons',compare:'Comparer',class:'Classe',legal:'Heure légale',rise:'Lever et coucher (local)',none:'Choisissez une ville dans la liste'},
 en:{map:'Map',seasons:'Seasons',compare:'Compare',class:'Classroom',legal:'Legal time',rise:'Sunrise and sunset (local)',none:'Pick a city from the list'}};
@@ -10,7 +10,7 @@ en:{map:'Map',seasons:'Seasons',compare:'Compare',class:'Classroom',legal:'Legal
   const tabOf=id=>$(id).closest('section');
   const groups={map:[tabOf('info'),tabOf('sk'),document.querySelector('[data-i="h3"]').closest('section')],
     seasons:[tabOf('orb'),tabOf('ch'),document.querySelector('[data-i="h1"]').closest('section')],
-    compare:[tabOf('cp')],class:[tabOf('full')]};
+    tides:[tabOf('tdc')],sirius:[tabOf('sirius-y')],venus:[tabOf('venus-y')],compare:[tabOf('cp')],class:[tabOf('full')]};
   const old=[...document.querySelectorAll('.cols')];
   TABS.forEach(k=>{
     const b=document.createElement('button');b.id='tab-'+k;b.onclick=()=>show(k);nav.appendChild(b);
@@ -25,7 +25,7 @@ en:{map:'Map',seasons:'Seasons',compare:'Compare',class:'Classroom',legal:'Legal
   const before=draw;
   draw=function(){
     before();
-    const L=TL[lang];TABS.forEach(k=>$('tab-'+k).textContent=L[k]);
+    const L=TL[lang];TABS.forEach(k=>$('tab-'+k).textContent=L[k]||PL[lang][k]);
     const z=zoneFor(CITIES,lat,lon);
     let rows=[[L.legal,L.none]];
     if(z){
