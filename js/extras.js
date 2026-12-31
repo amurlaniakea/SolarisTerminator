@@ -7,8 +7,8 @@ const xt=k=>X[lang].split('|')[XK.indexOf(k)];
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const opts=CITIES.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('');
 const cvs=id=>'<canvas id="'+id+'" width="600" height="300" style="width:100%"></canvas>';
-document.querySelector('main').insertAdjacentHTML('beforeend','<div class="row"><label><span data-x="city"></span> <select id="city">'+opts+'</select></label><input id="la" type="number" min="-90" max="90" step="0.01" aria-label="lat" placeholder="lat"><input id="lo" type="number" min="-180" max="180" step="0.01" aria-label="lon" placeholder="lon"><button id="go" data-x="go"></button><button id="geo" data-x="geo"></button><button id="share" data-x="share"></button><label><input type="checkbox" id="soft" checked> <span data-x="soft"></span></label><label><input type="checkbox" id="lights" checked> <span data-x="lights"></span></label></div>'
-+'<div class="cols"><section><h2 data-x="orbit"></h2>'+cvs('orb')+'<p data-x="onote"></p></section><section><h2 data-x="sky"></h2>'+cvs('sk')+'</section>'
+document.querySelector('.cols').insertAdjacentHTML('beforebegin','<div class="row"><label><span data-x="city"></span> <select id="city">'+opts+'</select></label><input id="la" type="number" min="-90" max="90" step="0.01" aria-label="lat" placeholder="lat"><input id="lo" type="number" min="-180" max="180" step="0.01" aria-label="lon" placeholder="lon"><button id="go" data-x="go"></button><button id="geo" data-x="geo"></button><button id="share" data-x="share"></button><label><input type="checkbox" id="soft" checked> <span data-x="soft"></span></label><label><input type="checkbox" id="lights" checked> <span data-x="lights"></span></label></div>');
+document.querySelector('main').insertAdjacentHTML('beforeend','<div class="cols"><section><h2 data-x="orbit"></h2>'+cvs('orb')+'<p data-x="onote"></p></section><section><h2 data-x="sky"></h2>'+cvs('sk')+'</section>'
 +'<section><h2 data-x="cmp"></h2><div class="row">'+[0,1,2].map(i=>'<select class="cc">'+opts+'</select>').join('')+'</div>'+cvs('cp')+'</section>'
 +'<section><h2 data-x="tours"></h2><div class="row">'+[1,2,3,4].map(i=>'<button data-tour="'+i+'" data-x="t'+i+'"></button>').join('')+'</div><p id="tx"></p><h2 data-x="cls"></h2><button id="full" data-x="full"></button>'
 +[1,2,3].map(i=>'<p data-x="q'+i+'"></p><details><summary data-x="show"></summary><p data-x="a'+i+'"></p></details>').join('')+'</section></div>');
@@ -22,7 +22,7 @@ function line(h,pts,col,w){h.beginPath();pts.forEach((p,i)=>h[i?'lineTo':'moveTo
 function extras(){const S=sun(t),y=new Date(t).getUTCFullYear();
 for(const[n,f,l]of CITIES){const p=fwd(f,l);if(!p)continue;const big=star.includes(n);
 if($('lights').checked&&altaz(f,S.dec,l-S.lon)[0]<-6)dot(c,p[0],p[1],1.8,'#ffe08a');
-if(big){dot(c,p[0],p[1],2.5,'#fff');c.font='11px sans-serif';c.fillText(n,p[0]+4,p[1]-3)}}
+if(big){dot(c,p[0],p[1],2.5,'#fff');c.font='11px sans-serif';c.fillText(n,p[0]+4,p[1]+(n==='Madrid'?11:-3))}}
 let[h,col]=ctx('orb');h.beginPath();h.ellipse(300,150,230,85,0,0,7);h.stroke();dot(h,300,150,26,'#ffc857');
 const a=(S.ecl+90)*Math.PI/180,ex=300+230*Math.cos(a),ey=150-85*Math.sin(a),to=Math.atan2(150-ey,300-ex);
 dot(h,ex,ey,24,'#17324f');h.beginPath();h.arc(ex,ey,24,to-Math.PI/2,to+Math.PI/2);h.fillStyle='#4aa3df';h.fill();

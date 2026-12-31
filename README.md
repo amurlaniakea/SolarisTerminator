@@ -3,6 +3,8 @@
 
 **Demo:** https://amurlaniakea.github.io/SolarisTerminator/
 
+![SolarisTerminator](docs/captura.png)
+
 [Español](#español) · [Français](#français) · [English](#english)
 
 ## Español
